@@ -6,11 +6,21 @@ public class Checkpoint : MonoBehaviour
     [SerializeField] private Material offMaterial;
     [SerializeField] private Material onMaterial;
 
-    private bool isActive;
+    // this fixes an issue where the starting checkpoint will have the off material while active.
+    [SerializeField] private bool isStartingCheckpoint;
+
+    public bool isActive;
 
     private void Start()
     {
-        SetInactive();
+        if (!isStartingCheckpoint)
+        {
+            SetInactive();
+        }
+        else
+        {
+            CheckpointManager.Instance.SetCheckpoint(this);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -32,5 +42,8 @@ public class Checkpoint : MonoBehaviour
         checkpointRenderer.material = offMaterial;
     }
 
-    public bool IsActive => isActive;
+    public bool IsActive()
+    {
+        return isActive;
+    }
 }
